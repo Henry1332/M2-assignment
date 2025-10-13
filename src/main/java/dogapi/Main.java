@@ -29,7 +29,7 @@ public class Main {
             List<String> subs = breedFetcher.getSubBreeds(breed);
             return (subs == null) ? 0 : subs.size();
         } catch (BreedFetcher.BreedNotFoundException e) {
-            return 0;
+            return -1;
         }
     }
 
