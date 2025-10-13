@@ -38,14 +38,14 @@ public class DogApiBreedFetcher implements BreedFetcher {
 
         try (Response response = client.newCall(request).execute()) {
             if (response.body() == null) {
-                throw new BreedNotFoundException("Breed API is null");
+                throw new BreedFetcher.BreedNotFoundException("Breed API is null");
             }
             final String body = response.body().string();
             final JSONObject json = new JSONObject(body);
             final String status  = json.optString("status","");
             if (!"success".equalsIgnoreCase(status)) {
                 final String apiMsg = json.optString("message", "Breed not found: " + breed);
-                throw new BreedNotFoundException(apiMsg);
+                throw new BreedFetcher.BreedNotFoundException(apiMsg);
             }
             final JSONArray arr = json.getJSONArray("message");
             final List<String> result = new ArrayList<>(arr.length());
