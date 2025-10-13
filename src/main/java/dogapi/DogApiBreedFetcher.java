@@ -25,7 +25,7 @@ public class DogApiBreedFetcher implements BreedFetcher {
      * @throws BreedNotFoundException if the breed does not exist (or if the API call fails for any reason)
      */
     @Override
-    public List<String> getSubBreeds(String breed) {
+    public List<String> getSubBreeds(String breed) throws BreedNotFoundException {
         if (breed == null || breed.isBlank()){
             throw new IllegalArgumentException("Breed is null or blank");
         }
@@ -55,7 +55,7 @@ public class DogApiBreedFetcher implements BreedFetcher {
             return result;
 
         } catch (IOException | org.json.JSONException e) {
-            throw new BreedNotFoundException("Can not find breeds for: " + breed);
+            throw new BreedNotFoundException("Can not find breeds for: " + breed, e);
         }
 
     }
